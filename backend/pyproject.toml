@@ -1,0 +1,29 @@
+[project]
+name = "offline-research-assistant-backend"
+version = "1.0.0"
+description = "Offline AI research paper assistant - FastAPI backend"
+requires-python = ">=3.12"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+asyncio_mode = "auto"
+addopts = "-ra -q"
+markers = [
+    "slow: loads the real local embedding model (still runs by default; deselect with -m 'not slow')",
+]
+filterwarnings = [
+    "ignore::DeprecationWarning",
+    "ignore::FutureWarning",
+]
+
+[tool.ruff]
+line-length = 130
+target-version = "py312"
+extend-exclude = [".venv"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "SIM"]
+ignore = ["B008", "SIM105", "SIM108", "E501"]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/*" = ["B011", "E741"]

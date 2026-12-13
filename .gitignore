@@ -1,0 +1,31 @@
+.DS_Store
+.env
+.env.*
+!.env.example
+
+# frontend
+frontend/node_modules/
+frontend/.next/
+frontend/out/
+frontend/coverage/
+frontend/*.tsbuildinfo
+frontend/next-env.d.ts
+
+# backend
+backend/.venv/
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+backend/.coverage
+backend/htmlcov/
+
+# local data (never committed: user PDFs, indexes, models)
+storage/*
+!storage/.gitkeep
+models/*
+!models/.gitkeep
+!models/README.md
+tools/
